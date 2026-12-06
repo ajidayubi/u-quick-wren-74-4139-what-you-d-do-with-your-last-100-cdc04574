@@ -13,6 +13,12 @@ ENTRY = (
     "dollars be the reason she doesn't."
 )
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters,
+# not only white space. Refuse to write anything that would fail it.
+assert 1 <= len(ENTRY) <= 280, "entry must be 1-280 characters"
+assert ENTRY.strip(), "entry must not be only white space"
+assert "\n" not in ENTRY, "entry must be a single line"
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
